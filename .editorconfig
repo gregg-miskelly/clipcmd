@@ -1,0 +1,22 @@
+# EditorConfig is awesome: http://EditorConfig.org
+# This configuration is respected by multiple editors
+# Using basic settings to unify indentation in repo
+
+# top-most EditorConfig file
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+trim_trailing_whitespace = true
+
+# XML Formats
+
+[*.{xml,vcxproj,vcxproj.filters,proj,targets,props,playlist,runsettings,natjmc}]
+indent_size = 2
+
+# JSON and YML
+[*.yml]
+[*.json]
+indent_size = 2

@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="Build.ps1" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests/Test-ClipCmd.ps1" />
+  </Folder>
+  <Project Path="src/clipcmd/clipcmd.vcxproj" Id="06793170-f437-434d-bce0-ac420bf7eb67" />
+</Solution>

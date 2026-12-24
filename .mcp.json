@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "Microsoft Learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "aitools-binlog": {
+      "type": "stdio",
+      "command": "dnx",
+      "env": {
+        "DNX_FEED_TIMEOUT_MILLISECONDS": "15000"
+      },
+      "args": [
+        "Microsoft.AITools.BinlogMcp",
+        "--yes"
+      ]
+    }
+  }
+}
