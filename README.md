@@ -18,6 +18,8 @@ powershell.exe -NoProfile -File .\Build.ps1 -Configuration Release -Platform x64
 
 The default build writes `x64\Debug\clipcmd.exe`; the Release x64 build writes `x64\Release\clipcmd.exe`. The executable manifest declares long-path awareness.
 
+The executable's version resource uses the version number in `src\clipcmd\version.h`. Its `FileVersion` string also includes the Git commit, for example `1.0.0.0 commit:a34d580115f73175a74a2b8862661ee4fad57f29`. If Git is unavailable, the commit is `unknown`.
+
 ## Usage
 
 ```text

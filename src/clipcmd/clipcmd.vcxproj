@@ -142,14 +142,38 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="clipboard.cpp" />
     <ClCompile Include="clipcmd.cpp" />
     <ClCompile Include="paths.cpp" />
     <ClInclude Include="clipcmd.h" />
+    <ClInclude Include="version.h" />
     <Manifest Include="clipcmd.manifest" />
+    <ResourceCompile Include="clipcmd.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <!-- Writes $(IntDir)commit.h with the current Git commit so the version resource can include it. -->
+  <Target Name="GenerateCommitHeader" BeforeTargets="ResourceCompile">
+    <Exec Command="git rev-parse HEAD" WorkingDirectory="$(MSBuildProjectDirectory)" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low" EchoOff="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="ClipCmdCommitId" />
+      <Output TaskParameter="ExitCode" PropertyName="ClipCmdGitExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <ClipCmdCommitId Condition="'$(ClipCmdGitExitCode)' != '0'">unknown</ClipCmdCommitId>
+      <ClipCmdCommitId>$(ClipCmdCommitId.Trim())</ClipCmdCommitId>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)commit.h" Lines="#pragma once;#define CLIPCMD_COMMIT_ID &quot;$(ClipCmdCommitId)&quot;" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntDir)commit.h" />
+    </ItemGroup>
+  </Target>
 </Project>
